@@ -37,40 +37,48 @@ const BELIEF_BLOCKS = [
         className: 'w-[96px] sm:w-[115px] lg:w-[132px] mx-auto lg:ml-[12%] lg:mr-0 mb-2',
       },
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/Wiw196PFt5v5LcQxgcrCUB3F0.png?width=1774&height=1560',
-        alt: 'Shipbroker route assessment UI card',
-        className: 'w-full max-w-[369px] mx-auto lg:ml-auto lg:mr-[4%]',
-        rotate: -4,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/grocify-home.jpg', caption: 'Grocify • Home' },
+          { src: '/assets/projects/internshala-automation-github.jpg', caption: 'Internshala Automation • Repo' },
+        ],
+        className: 'w-full max-w-[385px] mx-auto lg:ml-auto lg:mr-[4%]',
+        rotate: -3,
       },
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/JCVH1U71jmRJSgalqgIDAfuO8.png?width=2828&height=2444',
-        alt: 'Interface exploration card',
-        className: 'w-full max-w-[420px] mx-auto lg:-ml-[2%] lg:mr-0 lg:mt-[48px]',
-        rotate: 0,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/civicease-ai-dashboard.jpg', caption: 'CivicEase AI • Dashboard' },
+          { src: '/assets/projects/marios-pizza-login.jpg', caption: "Mario's Pizza • Login" },
+        ],
+        className: 'w-full max-w-[400px] mx-auto lg:-ml-[2%] lg:mr-0 lg:mt-[36px]',
+        rotate: 2,
       },
     ],
     rightItems: [
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/qPdyyjiGVcYhSJZ659iudjEFmbw.png?width=1504&height=1284',
-        alt: 'Product UI study',
-        className: 'w-full max-w-[390px] mx-auto lg:ml-[2%] lg:mr-0',
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/bestseller-book-analysis-powerbi.jpg', caption: 'Bestseller Analysis • Power BI' },
+          { src: '/assets/projects/civicease-ai-landing.jpg', caption: 'CivicEase AI • Landing' },
+        ],
+        className: 'w-full max-w-[395px] mx-auto lg:ml-[2%] lg:mr-0',
         rotate: -2,
       },
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/JiCsfFAbrVrZSX3x7Y9dkgzckI.png?width=831&height=841',
-        alt: 'Sketch exploration card',
-        className: 'w-full max-w-[365px] mx-auto lg:ml-[4%] lg:mr-0 lg:mt-[56px]',
-        rotate: 2,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/portfolio-v1-hero.jpg', caption: 'Portfolio v1 • Hero' },
+          { src: '/assets/projects/virtual-classroom-analytics.jpg', caption: 'Virtual Classroom • Analytics' },
+        ],
+        className: 'w-full max-w-[385px] mx-auto lg:ml-[4%] lg:mr-0 lg:mt-[40px]',
+        rotate: 3,
       },
       {
         type: 'deco',
         src: 'https://framerusercontent.com/images/EYbfG6roNwIxhPystqzDKOK4.png?width=401&height=464',
         alt: 'Flower doodle',
-        className: 'w-[140px] sm:w-[180px] lg:w-[235px] mx-auto lg:ml-[8%] lg:mr-0 lg:mt-[28px]',
+        className: 'w-[140px] sm:w-[180px] lg:w-[235px] mx-auto lg:ml-[8%] lg:mr-0 lg:mt-[24px]',
         rotate: 14,
       },
     ],
@@ -85,18 +93,22 @@ const BELIEF_BLOCKS = [
     noteTransform: 'rotate(3deg) scale(1.04)',
     leftItems: [
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/6rBYKVmILDjUMitcTXjMZ0SPM.png?width=1246&height=1378',
-        alt: 'Mobile moment UI',
-        className: 'w-full max-w-[316px] mx-auto lg:ml-[18%] lg:mr-0',
-        rotate: 0,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/marios-pizza-signup.jpg', caption: "Mario's Pizza • Sign Up" },
+          { src: '/assets/projects/civicease-ai-assistant.jpg', caption: 'CivicEase AI • AI Assistant' },
+        ],
+        className: 'w-full max-w-[368px] mx-auto lg:ml-[10%] lg:mr-0',
+        rotate: 2.5,
       },
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/QvIk4OtR2xbSpy213Cwtbyw6Q.png?width=2228&height=1894',
-        alt: 'Interactive prototype card',
-        className: 'w-full max-w-[404px] mx-auto lg:ml-[4%] lg:mr-0 lg:mt-[54px]',
-        rotate: -6,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/dsmp-github.jpg', caption: 'DSMP • Data Science Repo' },
+          { src: '/assets/projects/grocify-about.jpg', caption: 'Grocify • About' },
+        ],
+        className: 'w-full max-w-[400px] mx-auto lg:ml-[2%] lg:mr-0 lg:mt-[40px]',
+        rotate: -4,
       },
       {
         type: 'row-decos',
@@ -116,24 +128,28 @@ const BELIEF_BLOCKS = [
     ],
     rightItems: [
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/5YyYUryAtcl0ESyOgNb4S9dajw.png?width=1546&height=1894',
-        alt: 'Trail bike UI card',
-        className: 'w-full max-w-[294px] mx-auto lg:ml-[6%] lg:mr-0',
-        rotate: -2,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/civicease-ai-schemes.jpg', caption: 'CivicEase AI • Schemes' },
+          { src: '/assets/projects/bestseller-book-analysis-github.jpg', caption: 'Bestseller Analysis • GitHub' },
+        ],
+        className: 'w-full max-w-[380px] mx-auto lg:ml-[4%] lg:mr-0',
+        rotate: -2.5,
       },
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/aybhK1OWWsMUjIyA7Kj5iET0zE.png?width=500&height=489',
-        alt: 'Playful character artwork',
-        className: 'w-full max-w-[420px] mx-auto lg:ml-[2%] lg:mr-0 lg:mt-[48px]',
-        rotate: 6,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/grocify-contact.jpg', caption: 'Grocify • Contact' },
+          { src: '/assets/projects/civicease-ai-applications.jpg', caption: 'CivicEase AI • Applications' },
+        ],
+        className: 'w-full max-w-[400px] mx-auto lg:ml-[2%] lg:mr-0 lg:mt-[38px]',
+        rotate: 3.5,
       },
       {
         type: 'deco',
         src: 'https://framerusercontent.com/images/a4cvua7pf3dgY3RkFzwNmyByP1Y.png?width=322&height=682',
         alt: 'Hornbill doodle',
-        className: 'w-[96px] sm:w-[115px] lg:w-[137px] mx-auto lg:ml-[12%] lg:mr-0 lg:mt-[28px]',
+        className: 'w-[96px] sm:w-[115px] lg:w-[137px] mx-auto lg:ml-[12%] lg:mr-0 lg:mt-[24px]',
       },
     ],
   },
@@ -147,53 +163,54 @@ const BELIEF_BLOCKS = [
     noteTransform: 'rotate(5deg) scale(1.04)',
     leftItems: [
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/afys4KtZC007XBhmTWURY9KL4.png?width=1754&height=1394',
-        alt: 'Empowering software tool card',
-        className: 'w-full max-w-[277px] mx-auto lg:ml-[22%] lg:mr-0',
-        rotate: -2,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/github-profile-drishti.jpg', caption: 'GitHub • @DrishtiSharma7' },
+          { src: '/assets/projects/grocify-process.jpg', caption: 'Grocify • Process' },
+        ],
+        className: 'w-full max-w-[395px] mx-auto lg:ml-[6%] lg:mr-0',
+        rotate: -2.5,
       },
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/UeG3qBVgjLwvwcGSGQLZM9AI.png?width=1728&height=1117',
-        alt: 'Design system component view',
-        className: 'w-full max-w-[362px] mx-auto lg:ml-[10%] lg:mr-0 lg:mt-[44px]',
-        rotate: -3,
-      },
-      {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/CjJRxESsZDM96KjX4zi3ntiSl7c.png?width=2066&height=1202',
-        alt: 'Dark dashboard interface',
-        className: 'w-full max-w-[440px] mx-auto lg:-ml-[2%] lg:mr-0 lg:mt-[46px]',
-        rotate: 4,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/civicease-ai-document-audit.jpg', caption: 'CivicEase AI • Document Audit' },
+          { src: '/assets/projects/virtual-classroom-github.jpg', caption: 'Virtual Classroom • GitHub' },
+        ],
+        className: 'w-full max-w-[395px] mx-auto lg:-ml-[2%] lg:mr-0 lg:mt-[40px]',
+        rotate: 3,
       },
       {
         type: 'deco',
         src: 'https://framerusercontent.com/images/bvaE5Tit9l38Dd7DsufX28pGs.png?width=130&height=240',
         alt: 'Aeropress doodle',
-        className: 'w-[58px] sm:w-[68px] lg:w-[78px] mx-auto lg:ml-[14%] lg:mr-0 lg:mt-[32px]',
+        className: 'w-[58px] sm:w-[68px] lg:w-[78px] mx-auto lg:ml-[14%] lg:mr-0 lg:mt-[28px]',
       },
     ],
     rightItems: [
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/jkezJCVWvw8W2KInfhlRWQOlS4.png?width=1754&height=1394',
-        alt: 'Workflow UI exploration',
-        className: 'w-full max-w-[430px] mx-auto lg:ml-[2%] lg:mr-0',
-        rotate: 0,
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/civicease-ai-welfare-gap.jpg', caption: 'CivicEase AI • Welfare Gap' },
+          { src: '/assets/projects/grocify-shop.jpg', caption: 'Grocify • Shop' },
+        ],
+        className: 'w-full max-w-[395px] mx-auto lg:ml-[2%] lg:mr-0',
+        rotate: 2.5,
       },
       {
-        type: 'card',
-        src: 'https://framerusercontent.com/images/x3y7QRdmiIS5JFAwhWC4IHHHJsE.png?width=2876&height=2870',
-        alt: 'Interactive craft artifact',
-        className: 'w-full max-w-[325px] mx-auto lg:ml-[8%] lg:mr-0 lg:mt-[48px]',
+        type: 'stack',
+        photos: [
+          { src: '/assets/projects/civicease-ai-journey.jpg', caption: 'CivicEase AI • Welfare Journey' },
+          { src: '/assets/projects/civicease-ai-faq.jpg', caption: 'CivicEase AI • FAQ' },
+        ],
+        className: 'w-full max-w-[390px] mx-auto lg:ml-[5%] lg:mr-0 lg:mt-[40px]',
         rotate: -3,
       },
       {
         type: 'deco',
         src: 'https://framerusercontent.com/images/Y6jrcs7yZkqh9sRA4eMYaPQ96pk.png?width=408&height=326',
         alt: 'Leaf branch doodle',
-        className: 'w-[140px] sm:w-[170px] lg:w-[204px] mx-auto lg:ml-[18%] lg:mr-0 lg:mt-[40px]',
+        className: 'w-[140px] sm:w-[170px] lg:w-[204px] mx-auto lg:ml-[18%] lg:mr-0 lg:mt-[32px]',
       },
     ],
   },
@@ -253,6 +270,122 @@ const CHECKLIST_ITEMS = [
   { id: 'diverse', label: 'Diversed team of talented folks' },
 ]
 
+function PhotoStack({ photos, baseRotate = 0, className = '' }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isTossing, setIsTossing] = useState(false)
+  const [isHovered, setIsHovered] = useState(false)
+
+  const total = photos.length
+  if (total === 0) return null
+
+  const cycleNext = () => {
+    if (isTossing || total <= 1) return
+    setIsTossing(true)
+    window.setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % total)
+      setIsTossing(false)
+    }, 320)
+  }
+
+  const ordered = Array.from({ length: total }, (_, offset) => {
+    const idx = (activeIndex + offset) % total
+    return { ...photos[idx], originalIndex: idx }
+  }).reverse()
+
+  return (
+    <div
+      className={`relative select-none ${className}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <div className="grid w-full pb-[16px] sm:pb-[22px] px-[8px] sm:px-[12px]">
+        {ordered.map((photo, revIdx) => {
+          const stackPos = total - 1 - revIdx
+          const isTop = stackPos === 0
+          const dir = baseRotate >= 0 ? -1 : 1
+
+          let tx = 0
+          let ty = 0
+          let rot = baseRotate
+          let scale = 1
+
+          if (stackPos === 1) {
+            tx = isHovered ? dir * 22 : dir * 12
+            ty = isHovered ? 12 : 9
+            rot = baseRotate + dir * (isHovered ? 8.5 : 5.5)
+            scale = 0.965
+          } else if (stackPos === 2) {
+            tx = isHovered ? -dir * 20 : -dir * 11
+            ty = isHovered ? 22 : 17
+            rot = baseRotate - dir * (isHovered ? 9.5 : 6.2)
+            scale = 0.93
+          } else if (isHovered && total > 1) {
+            ty = -4
+            rot = baseRotate * 0.4
+            scale = 1.02
+          }
+
+          return (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={isTop ? cycleNext : undefined}
+              disabled={!isTop || total <= 1}
+              aria-label={
+                isTop
+                  ? `${photo.caption} (${photo.originalIndex + 1} of ${total}). Click to see next photo.`
+                  : undefined
+              }
+              aria-hidden={!isTop}
+              tabIndex={isTop ? 0 : -1}
+              className={`col-start-1 row-start-1 group relative block w-full text-left bg-[#fdf3f4] p-[7px] sm:p-[9px] pb-[10px] sm:pb-[12px] rounded-[10px] sm:rounded-[12px] border border-[#e9d4d7] shadow-[0_18px_36px_rgba(0,0,0,0.48)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isTop
+                  ? 'cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f4dfe1]'
+                  : 'pointer-events-none'
+              } ${isTop && isTossing ? 'postcard-tossing' : ''}`}
+              style={{
+                zIndex: total - stackPos,
+                transform:
+                  isTop && isTossing
+                    ? undefined
+                    : `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${scale})`,
+                filter: isTop ? 'none' : 'brightness(0.95)',
+              }}
+            >
+              <div className="relative w-full aspect-[16/10] overflow-hidden rounded-[6px] bg-[#1d1210] border border-[#1d1210]/10">
+                <img
+                  src={photo.src}
+                  alt={photo.caption}
+                  className="w-full h-full object-cover object-top"
+                  loading="lazy"
+                  draggable={false}
+                />
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-[7px] sm:pt-[8px] px-[2px]">
+                <span className="font-hand text-[14px] sm:text-[15px] leading-none text-[#7d2238] truncate">
+                  {photo.caption}
+                </span>
+                <span className="shrink-0 inline-flex items-center gap-1.5 font-pixel text-[9px] sm:text-[10px] px-[6px] py-[2px] rounded-[4px] bg-[#7d2238]/12 text-[#7d2238]">
+                  <span>
+                    {photo.originalIndex + 1}/{total}
+                  </span>
+                  <span
+                    className={`transition-opacity duration-200 ${
+                      isHovered && isTop ? 'opacity-100' : 'opacity-50'
+                    }`}
+                  >
+                    ↻
+                  </span>
+                </span>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 function RenderBlockItem({ item, slice52Ref }) {
   if (item.type === 'row-decos') {
     return (
@@ -280,6 +413,16 @@ function RenderBlockItem({ item, slice52Ref }) {
         className={`desk-sticker h-auto object-contain ${isSlice52 ? 'will-change-transform' : ''} ${item.className}`}
         style={item.rotate ? { transform: `rotate(${item.rotate}deg)` } : undefined}
         loading="lazy"
+      />
+    )
+  }
+
+  if (item.type === 'stack') {
+    return (
+      <PhotoStack
+        photos={item.photos}
+        baseRotate={item.rotate}
+        className={item.className}
       />
     )
   }
