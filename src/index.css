@@ -1,0 +1,932 @@
+@import "tailwindcss";
+
+/* Local bundled fonts */
+@font-face {
+  font-family: "Awesome Serif Bold Regular";
+  src: url("/fonts/AwesomeSerif-BoldRegular.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Awesome Serif Tall";
+  src: url("/fonts/AwesomeSerif-Tall.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Awesome Serif Semi Bold Tall";
+  src: url("/fonts/AwesomeSerif-SemiBoldTall.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Additional exact reference fonts */
+@font-face {
+  font-family: "Awesome Serif Semi Bold Extra Tall";
+  src:
+    url("https://framerusercontent.com/assets/MUc1ipWToFADZcq2uMETgv3iBlQ.woff2") format("woff2"),
+    url("/fonts/AwesomeSerif-SemiBoldTall.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Awesome Serif Italic Semi Bold Extra Tall";
+  src:
+    url("https://framerusercontent.com/assets/5YvMEl8GNfNLfRRXK0Ot98gkg.woff2") format("woff2"),
+    url("/fonts/AwesomeSerif-SemiBoldTall.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Awesome Serif Italic Regular";
+  src:
+    url("https://framerusercontent.com/assets/coGpIeU0BYsYPVcM6GHd24MB9o.woff2") format("woff2"),
+    url("/fonts/AwesomeSerif-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("https://framerusercontent.com/assets/6xvpVClQT7SKWyqlm4DCB8L8Y.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --desk: #1d1210;
+  --cream: #f4dfe1;
+
+  --font-serif-tall: "Awesome Serif Semi Bold Tall", "Awesome Serif Tall", Georgia, serif;
+  --font-serif-extra: "Awesome Serif Semi Bold Extra Tall", "Awesome Serif Semi Bold Tall", Georgia, serif;
+  --font-serif-italic-extra: "Awesome Serif Italic Semi Bold Extra Tall", "Awesome Serif Italic Regular", Georgia, serif;
+  --font-serif-bold: "Awesome Serif Bold Regular", Georgia, serif;
+  --font-averia: "Averia Serif Libre", Georgia, serif;
+  --font-hand: "Gochi Hand", "Comic Sans MS", cursive, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: "Departure Mono", "Geist Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--desk);
+  color: var(--cream);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--desk);
+  color: var(--cream);
+  font-family: var(--font-averia);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Noise overlay matching Framer's [FILTER] - Noise top */
+.desk-noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.055;
+  background-image: url("https://framerusercontent.com/images/rR6HYXBrMmX4cRpXfXUOvpvpB0.png");
+  background-size: 81px auto;
+  background-repeat: repeat;
+}
+
+/* Utility typography classes */
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-averia {
+  font-family: var(--font-averia);
+}
+
+.font-serif-tall {
+  font-family: var(--font-serif-tall);
+}
+
+.font-serif-extra {
+  font-family: var(--font-serif-extra);
+}
+
+.font-serif-bold {
+  font-family: var(--font-serif-bold);
+}
+
+.font-serif-italic-extra {
+  font-family: var(--font-serif-italic-extra);
+}
+
+.font-geist-mono {
+  font-family: var(--font-geist-mono);
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+/* Subtle floating / sticker hover feel */
+.desk-sticker {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.desk-sticker:hover {
+  transform: scale(1.04) rotate(2deg);
+}
+
+.showcase-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.showcase-card:hover {
+  transform: var(--hover-transform, scale(1.035) rotate(0deg)) !important;
+  z-index: 25;
+}
+
+/* Sketchbook 3D vertical opening animation */
+.sketchbook-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 62%;
+}
+
+@media (min-width: 768px) {
+  .sketchbook-stage {
+    perspective: 2200px;
+  }
+}
+
+.sketchbook-rim-top {
+  background: linear-gradient(180deg, #f6e2e4 0%, #7d2238 62%);
+  border-radius: 34px 34px 4px 4px;
+  padding: 2px 2px 0 2px;
+  box-shadow:
+    0 0.602187px 0 -1.25px rgba(0, 0, 0, 0.6),
+    0 2.28853px 0 -2.5px rgba(0, 0, 0, 0.53),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.sketchbook-rim-bottom {
+  background: linear-gradient(180deg, #7d2238 0%, #5b1627 100%);
+  border-radius: 4px 4px 34px 34px;
+  padding: 0 2px 2px 2px;
+  box-shadow:
+    0 0.602187px 0 -1.25px rgba(0, 0, 0, 0.6),
+    0 2.28853px 0 -2.5px rgba(0, 0, 0, 0.53),
+    0 10px 0 -3.75px rgba(0, 0, 0, 0.21),
+    0 26px 50px rgba(0, 0, 0, 0.55);
+}
+
+@media (min-width: 640px) {
+  .sketchbook-rim-top {
+    border-radius: 48px 48px 4px 4px;
+  }
+  .sketchbook-rim-bottom {
+    border-radius: 4px 4px 48px 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sketchbook-rim-top {
+    border-radius: 62px 62px 4px 4px;
+  }
+  .sketchbook-rim-bottom {
+    border-radius: 4px 4px 62px 62px;
+  }
+}
+
+.sketchbook-top-hinge {
+  position: relative;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: book-open-vertical 1.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Stacked flipping pages fanning upward behind the opening hardcover */
+.sketchbook-flip-pages {
+  position: absolute;
+  inset: 16px 14px 2px 14px;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  z-index: 25;
+}
+
+@media (min-width: 640px) {
+  .sketchbook-flip-pages {
+    inset: 16px 24px 2px 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .sketchbook-flip-pages {
+    inset: 23px 28px 2px 28px;
+  }
+}
+
+.sketchbook-flip-page {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px 20px 4px 4px;
+  border-top: 1px solid #ffeff1;
+  border-left: 1px solid rgba(196, 173, 148, 0.45);
+  border-right: 1px solid rgba(196, 173, 148, 0.45);
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  overflow: hidden;
+  will-change: transform, opacity;
+  box-shadow:
+    0 -3px 10px rgba(0, 0, 0, 0.14),
+    inset 0 -18px 28px rgba(45, 28, 16, 0.14);
+  animation: page-riffle-up 0.96s cubic-bezier(0.22, 0.92, 0.34, 1) both;
+}
+
+.sketchbook-flip-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 250, 244, 0.25) 0%,
+    rgba(255, 250, 244, 0) 35%,
+    rgba(40, 22, 10, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.sketchbook-top-front {
+  position: relative;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(1px);
+}
+
+.sketchbook-top-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 34px 34px 4px 4px;
+  background: linear-gradient(180deg, rgba(16, 8, 5, 0.52) 0%, rgba(16, 8, 5, 0.2) 55%, rgba(16, 8, 5, 0) 100%);
+  pointer-events: none;
+  z-index: 30;
+  animation: page-shade-reveal 1.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sketchbook-top-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateX(180deg) translateZ(1px);
+  border-radius: 34px 34px 4px 4px;
+  background: linear-gradient(180deg, #f6e2e4 0%, #7d2238 52%);
+  padding: 2px;
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.65),
+    inset 0 2px 10px rgba(255, 239, 241, 0.16);
+}
+
+.sketchbook-hardcover-outer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px 32px 4px 4px;
+  background-color: #6d1d30;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.sketchbook-hardcover-outer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/leather_texture.jpg");
+  background-size: 380px auto;
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.sketchbook-hardcover-outer::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 24px 24px 6px 6px;
+  border: 1.5px dashed rgba(244, 223, 225, 0.34);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .sketchbook-top-front::after,
+  .sketchbook-top-back {
+    border-radius: 48px 48px 4px 4px;
+  }
+  .sketchbook-hardcover-outer {
+    border-radius: 46px 46px 4px 4px;
+    gap: 14px;
+  }
+  .sketchbook-hardcover-outer::after {
+    inset: 14px;
+    border-radius: 36px 36px 6px 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sketchbook-top-front::after,
+  .sketchbook-top-back {
+    border-radius: 62px 62px 4px 4px;
+  }
+  .sketchbook-hardcover-outer {
+    border-radius: 60px 60px 4px 4px;
+  }
+  .sketchbook-hardcover-outer::after {
+    inset: 16px;
+    border-radius: 46px 46px 6px 6px;
+  }
+}
+
+.sketchbook-bottom-shadow-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 8, 5, 0.72) 0%, rgba(16, 8, 5, 0.28) 60%, rgba(16, 8, 5, 0) 100%);
+  pointer-events: none;
+  z-index: 30;
+  animation: bottom-shadow-lift 1.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.book-ribbon-in {
+  animation: ribbon-slide-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s backwards;
+}
+
+.book-sticker-in {
+  animation: sticker-pop-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes book-open-vertical {
+  0% {
+    transform: rotateX(-166deg);
+  }
+  8% {
+    transform: rotateX(-166deg);
+  }
+  66% {
+    transform: rotateX(4deg);
+  }
+  84% {
+    transform: rotateX(-1.5deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes page-riffle-up {
+  0% {
+    opacity: 0;
+    transform: rotateX(-158deg) translateZ(0px);
+  }
+  12% {
+    opacity: 0.98;
+    transform: rotateX(-142deg) translateZ(4px);
+  }
+  58% {
+    opacity: 0.96;
+    transform: rotateX(-38deg) translateZ(8px);
+  }
+  82% {
+    opacity: 0.72;
+    transform: rotateX(-6deg) translateZ(3px);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateX(0deg) translateZ(0px);
+  }
+}
+
+@keyframes page-shade-reveal {
+  0%,
+  40% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bottom-shadow-lift {
+  0%,
+  18% {
+    opacity: 0.92;
+  }
+  66% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes sticker-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(12px) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes ribbon-slide-in {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketchbook-top-hinge,
+  .sketchbook-top-front::after,
+  .sketchbook-bottom-shadow-veil,
+  .sketchbook-flip-page,
+  .book-ribbon-in,
+  .book-sticker-in {
+    animation: none !important;
+  }
+  .sketchbook-flip-pages,
+  .sketchbook-top-front::after,
+  .sketchbook-bottom-shadow-veil {
+    opacity: 0 !important;
+    display: none !important;
+  }
+}
+
+.sketchbook-cover {
+  position: relative;
+  background-color: #7d2238;
+  border-radius: 32px 32px 4px 4px;
+  overflow: hidden;
+}
+
+.sketchbook-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/leather_texture.jpg");
+  background-size: 380px auto;
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.sketchbook-bottom-cover {
+  position: relative;
+  background-color: #7d2238;
+  border-radius: 4px 4px 32px 32px;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .sketchbook-cover {
+    border-radius: 46px 46px 4px 4px;
+  }
+  .sketchbook-bottom-cover {
+    border-radius: 4px 4px 46px 46px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sketchbook-cover {
+    border-radius: 60px 60px 4px 4px;
+  }
+  .sketchbook-bottom-cover {
+    border-radius: 4px 4px 60px 60px;
+  }
+}
+
+.sketchbook-bottom-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/leather_texture.jpg");
+  background-size: 380px auto;
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.sketchbook-page-top {
+  background-color: #f4dfe1;
+  border-radius: 20px 20px 4px 4px;
+  border-top: 1px solid #ffeff1;
+  box-shadow:
+    0 -2px 0 0 #ebd2d5,
+    0 -4px 0 0 #dec0c4,
+    0 -6px 0 0 #cfb0b4,
+    rgba(0, 0, 0, 0.16) 0px -8px 6px 0px;
+  transform: perspective(4105px) rotateX(-5deg);
+  transform-origin: 50% 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.sketchbook-page-bottom {
+  background-color: #f4dfe1;
+  border-radius: 4px 4px 20px 20px;
+  border-bottom: 1px solid #ffeff1;
+  box-shadow:
+    0 2px 0 0 #ebd2d5,
+    0 4px 0 0 #dec0c4,
+    0 6px 0 0 #cfb0b4,
+    rgba(0, 0, 0, 0.22) 0px 9px 10px 0px;
+  transform: perspective(3310px) rotateX(2.5deg);
+  transform-origin: 50% 0%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Recolor bundled terracotta-red raster illustrations & woodblock stamps to Burgundy (#7d2238) */
+.burgundy-tint {
+  filter: hue-rotate(-21deg) saturate(0.82) brightness(0.68) contrast(1.12);
+}
+
+/* Softer Burgundy shift for multi-tone filled illustrations (mouse explorer layers) */
+.burgundy-tint-soft {
+  filter: hue-rotate(-18deg) saturate(0.85) brightness(0.94);
+}
+
+.paper-grid {
+  background-image: url("/assets/grid_pattern.png");
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 41.5px auto;
+  opacity: 0.24;
+  filter: sepia(0.45) hue-rotate(-52deg) saturate(0.75);
+  mask-image: linear-gradient(#000 0%, transparent 55%);
+  -webkit-mask-image: linear-gradient(#000 0%, transparent 55%);
+}
+
+.paper-grid-full {
+  background-image: url("/assets/grid_pattern.png");
+  background-repeat: repeat;
+  background-position: center top;
+  background-size: 46.5px auto;
+  opacity: 0.2;
+  filter: sepia(0.45) hue-rotate(-52deg) saturate(0.75);
+}
+
+.paper-gradient {
+  opacity: 0.41;
+  background: linear-gradient(
+    rgba(224, 224, 224, 0) 0%,
+    rgba(237, 226, 216, 0.64) 5%,
+    rgba(230, 230, 229, 0.03) 24%,
+    rgba(230, 230, 230, 0) 89%,
+    rgba(23, 15, 6, 0.17) 98%,
+    rgba(26, 15, 4, 0.88) 100%
+  );
+}
+
+/* Cutting mat grid background */
+.cutting-mat-grid {
+  background-color: #261816;
+  background-image:
+    linear-gradient(to right, rgba(244, 223, 225, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 223, 225, 0.08) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* Word rotation entrance */
+@keyframes word-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) rotate(-3deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.word-pop {
+  display: inline-block;
+  animation: word-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes sparkle-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(-12deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.sparkle-in {
+  animation: sparkle-in 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom subtle draw animation for active nav circle */
+@keyframes draw-stroke {
+  from {
+    stroke-dashoffset: 210;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-circle {
+  stroke-dasharray: 210;
+  stroke-dashoffset: 0;
+  animation: draw-stroke 0.42s ease-out forwards;
+}
+
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.draw-check {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+  animation: draw-check 0.25s ease-out forwards;
+}
+
+/* Terracotta leather-like pattern on /about back cover */
+.terracotta-cover-tex {
+  background-color: #7d2238;
+  background-image: url("https://framerusercontent.com/images/UonnlSBTR9CcORRKyNNzZiZ7WkY.png?width=199&height=199");
+  background-size: 87.5px auto;
+  background-repeat: repeat;
+  background-position: center;
+}
+
+/* Torn paper top edge on /about */
+.torn-edge {
+  height: 22px;
+  background-color: #f4dfe1;
+  mask-image: radial-gradient(circle at 14px 0, transparent 8px, #000 8.5px);
+  mask-size: 28px 22px;
+  mask-repeat: repeat-x;
+  -webkit-mask-image: radial-gradient(circle at 14px 0, transparent 8px, #000 8.5px);
+  -webkit-mask-size: 28px 22px;
+  -webkit-mask-repeat: repeat-x;
+}
+
+@media (min-width: 640px) {
+  .torn-edge {
+    height: 28px;
+    mask-image: radial-gradient(circle at 18px 0, transparent 10px, #000 10.5px);
+    mask-size: 36px 28px;
+    -webkit-mask-image: radial-gradient(circle at 18px 0, transparent 10px, #000 10.5px);
+    -webkit-mask-size: 36px 28px;
+  }
+}
+
+/* Responsive gentle tilt utility: straight/subtle on phones, full playful tilt on tablet/desktop */
+.tilt-card {
+  transform: rotate(calc(var(--card-rot, 0deg) * 0.25));
+}
+
+@media (min-width: 640px) {
+  .tilt-card {
+    transform: rotate(var(--card-rot, 0deg));
+  }
+}
+
+.tilt-card:hover {
+  transform: var(--hover-transform, scale(1.035) rotate(0deg));
+}
+
+/* About page bespoke animations (exact palette: #1d1210, #7d2238, #f4dfe1, #fdf3f4) */
+.about-sheet-in {
+  animation: about-sheet-unfold 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: 50% 0%;
+}
+
+@keyframes about-sheet-unfold {
+  0% {
+    opacity: 0;
+    transform: perspective(1800px) rotateX(-16deg) translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1800px) rotateX(0deg) translateY(0px);
+  }
+}
+
+/* About page card reveal rotation: gentle on phones, full playful angle on tablet+ */
+.about-reveal {
+  opacity: 0;
+  transform: translateY(28px) rotate(calc(var(--reveal-rot, 0deg) * 0.2)) scale(0.97);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.about-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(calc(var(--reveal-rot, 0deg) * 0.2)) scale(1);
+}
+
+.about-reveal-left {
+  opacity: 0;
+  transform: translateX(-24px) rotate(-1deg);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.about-reveal-left.is-visible {
+  opacity: 1;
+  transform: translateX(0) rotate(calc(var(--reveal-rot, 0deg) * 0.2));
+}
+
+.about-reveal-right {
+  opacity: 0;
+  transform: translateX(24px) rotate(1deg);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.about-reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0) rotate(calc(var(--reveal-rot, 0deg) * 0.2));
+}
+
+@media (min-width: 640px) {
+  .about-reveal {
+    transform: translateY(34px) rotate(var(--reveal-rot, 0deg)) scale(0.97);
+  }
+  .about-reveal.is-visible {
+    transform: translateY(0) rotate(var(--reveal-rot, 0deg)) scale(1);
+  }
+  .about-reveal-left {
+    transform: translateX(-42px) rotate(-2.5deg);
+  }
+  .about-reveal-left.is-visible {
+    transform: translateX(0) rotate(var(--reveal-rot, 0deg));
+  }
+  .about-reveal-right {
+    transform: translateX(42px) rotate(2.5deg);
+  }
+  .about-reveal-right.is-visible {
+    transform: translateX(0) rotate(var(--reveal-rot, 0deg));
+  }
+}
+
+/* Ink stamp slam animation */
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.75) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.stamp-badge.is-visible {
+  animation: stamp-slam 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 120ms) both;
+}
+
+/* Subtle organic floating wobble for stickers / polaroids */
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--bob-rot, 2deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(calc(var(--bob-rot, 2deg) + 1.5deg));
+  }
+}
+
+.gentle-bob {
+  animation: gentle-bob 5.5s ease-in-out infinite;
+}
+
+/* Ruled notebook line pattern for Studies sheet */
+.ruled-paper {
+  background-color: #f4dfe1;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(125, 34, 56, 0.16) 31px,
+    rgba(125, 34, 56, 0.16) 32px
+  );
+}
+
+/* Progress meter bar fill inside Qualities cards */
+.quality-bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 180ms);
+}
+
+.is-visible .quality-bar-fill {
+  transform: scaleX(var(--bar-pct, 0.9));
+}
+
+/* Smooth postcard toss out animation for Compliments deck */
+@keyframes postcard-toss {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(-1deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(120%, -40px, 0) rotate(14deg) scale(0.92);
+  }
+}
+
+.postcard-tossing {
+  animation: postcard-toss 0.38s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-sheet-in,
+  .gentle-bob,
+  .stamp-badge.is-visible,
+  .postcard-tossing {
+    animation: none !important;
+  }
+  .about-reveal,
+  .about-reveal-left,
+  .about-reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .quality-bar-fill {
+    transform: scaleX(var(--bar-pct, 0.9)) !important;
+    transition: none !important;
+  }
+}
