@@ -34,7 +34,7 @@ const BELIEF_BLOCKS = [
         type: 'deco',
         src: 'https://framerusercontent.com/images/f2PEJg4oioBRT5hs3v6NNeskQ.png?width=341&height=488',
         alt: 'Lucky cat doodle',
-        className: 'w-[96px] sm:w-[115px] lg:w-[132px] mx-auto lg:ml-[12%] lg:mr-0 mb-2',
+        className: 'w-[96px] sm:w-[115px] lg:w-[132px] mx-auto lg:ml-[28%] lg:mr-0 mb-2',
       },
       {
         type: 'stack',
@@ -76,10 +76,9 @@ const BELIEF_BLOCKS = [
       },
       {
         type: 'deco',
-        src: 'https://framerusercontent.com/images/EYbfG6roNwIxhPystqzDKOK4.png?width=401&height=464',
-        alt: 'Flower doodle',
-        className: 'w-[140px] sm:w-[180px] lg:w-[235px] mx-auto lg:ml-[8%] lg:mr-0 lg:mt-[24px]',
-        rotate: 14,
+        src: 'https://framerusercontent.com/images/a4cvua7pf3dgY3RkFzwNmyByP1Y.png?width=322&height=682',
+        alt: 'Hornbill doodle',
+        className: 'w-[96px] sm:w-[115px] lg:w-[137px] mx-auto lg:ml-[12%] lg:mr-0 lg:mt-[24px]',
       },
     ],
   },
@@ -111,19 +110,11 @@ const BELIEF_BLOCKS = [
         rotate: -4,
       },
       {
-        type: 'row-decos',
-        items: [
-          {
-            src: 'https://framerusercontent.com/images/LKbBfnsJYBIcTHb37SByXysxfM.png?width=164&height=151',
-            alt: 'Small leaf doodle',
-            className: 'w-[72px] sm:w-[84px] lg:w-[99px]',
-          },
-          {
-            src: 'https://framerusercontent.com/images/PyLCiCXcTclOUzVEMcAaMR8w.png?width=302&height=300',
-            alt: 'Blossom doodle',
-            className: 'w-[120px] sm:w-[140px] lg:w-[182px]',
-          },
-        ],
+        type: 'deco',
+        src: 'https://framerusercontent.com/images/EYbfG6roNwIxhPystqzDKOK4.png?width=401&height=464',
+        alt: 'Flower doodle',
+        className: 'w-[122px] sm:w-[154px] lg:w-[192px] mx-auto lg:ml-[18%] lg:mr-0 mt-[12px] lg:mt-[18px]',
+        rotate: 14,
       },
     ],
     rightItems: [
@@ -144,12 +135,6 @@ const BELIEF_BLOCKS = [
         ],
         className: 'w-full max-w-[400px] mx-auto lg:ml-[2%] lg:mr-0 lg:mt-[38px]',
         rotate: 3.5,
-      },
-      {
-        type: 'deco',
-        src: 'https://framerusercontent.com/images/a4cvua7pf3dgY3RkFzwNmyByP1Y.png?width=322&height=682',
-        alt: 'Hornbill doodle',
-        className: 'w-[96px] sm:w-[115px] lg:w-[137px] mx-auto lg:ml-[12%] lg:mr-0 lg:mt-[24px]',
       },
     ],
   },
@@ -194,7 +179,7 @@ const BELIEF_BLOCKS = [
           { src: '/assets/projects/civicease-ai-welfare-gap.jpg', caption: 'CivicEase AI • Welfare Gap' },
           { src: '/assets/projects/grocify-shop.jpg', caption: 'Grocify • Shop' },
         ],
-        className: 'w-full max-w-[395px] mx-auto lg:ml-[2%] lg:mr-0',
+        className: 'w-full max-w-[395px] mx-auto lg:ml-[2%] lg:mr-0 lg:-mt-[132px]',
         rotate: 2.5,
       },
       {
@@ -203,14 +188,14 @@ const BELIEF_BLOCKS = [
           { src: '/assets/projects/civicease-ai-journey.jpg', caption: 'CivicEase AI • Welfare Journey' },
           { src: '/assets/projects/civicease-ai-faq.jpg', caption: 'CivicEase AI • FAQ' },
         ],
-        className: 'w-full max-w-[390px] mx-auto lg:ml-[5%] lg:mr-0 lg:mt-[40px]',
+        className: 'w-full max-w-[390px] mx-auto lg:ml-[5%] lg:mr-0 lg:mt-[56px]',
         rotate: -3,
       },
       {
         type: 'deco',
         src: 'https://framerusercontent.com/images/Y6jrcs7yZkqh9sRA4eMYaPQ96pk.png?width=408&height=326',
         alt: 'Leaf branch doodle',
-        className: 'w-[140px] sm:w-[170px] lg:w-[204px] mx-auto lg:ml-[18%] lg:mr-0 lg:mt-[32px]',
+        className: 'w-[170px] sm:w-[208px] lg:w-[252px] mx-auto lg:ml-[18%] lg:mr-0 lg:mt-[0px]',
       },
     ],
   },
@@ -804,9 +789,6 @@ export function HomePage({ navigate }) {
         if (flowerRef.current) {
           flowerRef.current.style.transform = `translate3d(0, ${(-sy * 0.08).toFixed(1)}px, 0)`
         }
-        if (slice52Ref.current) {
-          slice52Ref.current.style.transform = `translate3d(0, ${(sy * 0.055).toFixed(1)}px, 0) rotate(14deg)`
-        }
       }
 
       // 3. Polaroid slide-down out from behind cutting mat
@@ -913,14 +895,14 @@ export function HomePage({ navigate }) {
         />
 
         {/* Open Sketchbook (with 3D vertical opening animation) */}
-        <div className="sketchbook-stage relative w-full max-w-[928px]">
+        <div className="sketchbook-stage relative w-full max-w-[948px]">
           <div className="relative z-[2]" style={{ transformStyle: 'preserve-3d' }}>
             {/* TOP FLAP (hinges vertically upward from the horizontal spine crease) */}
             <div className="relative" style={{ transformStyle: 'preserve-3d' }}>
               <div className="sketchbook-top-hinge z-20">
               {/* INNER FACE: Top cream grid hero page */}
               <div className="sketchbook-top-front sketchbook-rim-top">
-                <div className="sketchbook-cover px-[12px] sm:px-[22px] lg:px-[28px] pt-[14px] sm:pt-[20px] lg:pt-[23px] pb-[2px]">
+                <div className="sketchbook-cover px-[14px] sm:px-[26px] lg:px-[34px] pt-[16px] sm:pt-[24px] lg:pt-[30px] pb-[2px]">
                   <div className="sketchbook-page-top min-h-[400px] sm:min-h-[480px] lg:min-h-[582px]">
                     {/* Graph paper grid fading down */}
                     <div aria-hidden="true" className="paper-grid pointer-events-none absolute inset-x-0 top-0 h-[68%]" />
@@ -1053,7 +1035,7 @@ export function HomePage({ navigate }) {
 
             {/* Bottom Page (Anchored beneath spine; 3D unfolds on scroll) */}
             <div ref={bottomPageRef} className="sketchbook-rim-bottom relative z-[1] origin-top will-change-transform">
-              <div className="sketchbook-bottom-cover px-[12px] sm:px-[22px] lg:px-[28px] pt-[1px] pb-[14px] sm:pb-[22px] lg:pb-[28px]">
+              <div className="sketchbook-bottom-cover px-[14px] sm:px-[26px] lg:px-[34px] pt-[1px] pb-[16px] sm:pb-[26px] lg:pb-[32px]">
                 <div className="sketchbook-page-bottom min-h-[420px] sm:min-h-[540px] lg:min-h-[605px] flex flex-col justify-between px-[18px] sm:px-[38px] lg:px-[62px] pt-[36px] sm:pt-[48px] lg:pt-[62px] pb-[24px] sm:pb-[32px]">
                   {/* Dynamic cover shadow sweeping away as lid opens */}
                   <div aria-hidden="true" className="sketchbook-bottom-shadow-veil" />
@@ -1131,7 +1113,7 @@ export function HomePage({ navigate }) {
         {/* =========================================================
             SECTION 2 & 3: SCATTERED PROJECT SHOWCASE (flanking sticky deck)
         ========================================================= */}
-        <section className="relative pt-[40px] sm:pt-[56px] lg:pt-[64px] pb-[64px] sm:pb-[96px] lg:pb-[120px] space-y-[76px] sm:space-y-[110px] lg:space-y-[180px]">
+        <section className="relative pt-[40px] sm:pt-[56px] lg:pt-[64px] pb-[64px] sm:pb-[96px] lg:pb-[120px]">
           {BELIEF_BLOCKS.map((block) => {
             const blockRef =
               block.id === 'clarity'
@@ -1139,12 +1121,18 @@ export function HomePage({ navigate }) {
                 : block.id === 'moments'
                   ? blockMomentsRef
                   : blockEmpowerRef
+            const blockSpacing =
+              block.id === 'clarity'
+                ? 'mb-[36px] sm:mb-[48px] lg:mb-[56px]'
+                : block.id === 'moments'
+                  ? 'mb-[48px] sm:mb-[58px] lg:mb-[68px]'
+                  : ''
 
             return (
               <div
                 key={block.id}
                 ref={blockRef}
-                className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_320px_1fr] gap-y-[32px] md:gap-x-[28px] lg:gap-x-[24px] items-start"
+                className={`relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_320px_1fr] gap-y-[32px] md:gap-x-[28px] lg:gap-x-[24px] items-start ${blockSpacing}`}
               >
                 {/* Left Showcase Column */}
                 <div className="flex flex-col gap-6 order-2 lg:order-1">
